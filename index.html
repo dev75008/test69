@@ -11,141 +11,76 @@
             theme: {
                 extend: {
                     colors: {
-                        'obsidian': {
-                            50: '#101820', 
-                            100: '#141d27', 
-                            200: '#182130', 
-                            300: '#1c2536', 
-                                400: '#202a42', 
-                            500: '#242f3e', 
-                            600: '#2a3548', 
-                            700: '#303b58', 
-                            800: '#3a456a', 
-                            900: '#4a557a', 
-                            950: '#1a2232'
-                        },
-                        'electric': {
-                            50: '#fffffd', 
-                            100: '#efffeb', 
-                            200: '#ccffdc', 
-                            300: '#a3ffd6', 
-                            400: '#76ffcb', 
-                            500: '#46e0c8', 
-                            600: '#3dd6c6', 
-                            700: '#33c4b8', 
-                            800: '#2ab3a7', 
-                            900: '#239a94', 
-                            950: '#1e887d'
-                        },
-                        'flash': {
-                            50: '#fffbfe', 
-                            100: '#ffeaf0', 
-                            200: '#ffccde', 
-                            300: '#ff99c8', 
-                            400: '#ff66aa', 
-                            500: '#ff3399', 
-                            600: '#cc0099', 
-                            700: '#a30088', 
-                            800: '#7a0073', 
-                            900: '#52005a', 
-                            950: '#2a0033'
-                        },
+                        'obsidian': {50: '#101820', 100: '#141d27', 200: '#182130', 300: '#1c2536', 400: '#202a42', 500: '#242f3e', 600: '#2a3548', 700: '#303b58', 800: '#3a456a', 900: '#4a557a', 950: '#1a2232'},
+                        'electric': {50: '#fffffd', 100: '#efffeb', 200: '#ccffdc', 300: '#a3ffd6', 400: '#76ffcb', 500: '#46e0c8', 600: '#3dd6c6', 700: '#33c4b8', 800: '#2ab3a7', 900: '#239a94', 950: '#1e887d'},
+                        'flash': {50: '#fffbfe', 100: '#ffeaf0', 200: '#ffccde', 300: '#ff99c8', 400: '#ff66aa', 500: '#ff3399', 600: '#cc0099', 700: '#a30088', 800: '#7a0073', 900: '#52005a', 950: '#2a0033'},
                         border: '#3a456a',
                         muted: '#8892b0',
                         subtle: '#1e273e'
                     },
-                    fontFamily: {
-                        'sans': ['Plus Jakarta Sans', 'Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial']
-                    }
+                    fontFamily: { 'sans': ['Plus Jakarta Sans', 'Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial'] }
                 }
             }
         }
     </script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        :root * {
-            font-family: 'Plus Jakarta Sans', sans-serif !important;
-        }
+        :root * { font-family: 'Plus Jakarta Sans', sans-serif !important; }
         body { font-family: 'Plus Jakarta Sans', sans-serif !important; }
     </style>
 </head>
 <body class="bg-[color:obsidian] text-[color-electric-400] selection:bg-[color-electric-400] selection:text-[color-obsidian]">
     
-    <!-- Neon Navbar -->
+    <!-- Navbar -->
     <nav class="fixed top-0 left-0 right-0 z-50 px-6 py-4 sm:px-8 lg:px-12 border-b border-[color-border]/40 backdrop-blur-[80%] bg-[color-obsidian]/90">
         <div class="max-w-7xl mx-auto flex items-center justify-between gap-3 sm:gap-6">
-            <!-- Logo + Accent -->
             <div class="flex items-center gap-2">
-                <div class="w-10 h-10 rounded-xl bg-[color-electric-500] flex items-center justify-center font-extralight text-[color-obsidian] text-2xl drop-shadow-[0_0_20px_rgba(34,197,94,0.5)]">
-                    ⚡
-                </div>
-                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tighter bg-gradient-to-r from-[color-electric-400] to-[color-electric-600] bg-clip-text text-transparent">
-                    SportPulse
-                </h1>
+                <div class="w-10 h-10 rounded-xl bg-[color-electric-500] flex items-center justify-center font-extralight text-[color-obsidian] text-2xl drop-shadow-[0_0_20px_rgba(34,197,94,0.5)]">⚡</div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tighter bg-gradient-to-r from-[color-electric-400] to-[color-electric-600] bg-clip-text text-transparent">SportPulse</h1>
             </div>
-
-            <!-- Mobile Menu Button -->
             <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg hover:bg-[color-electric-500]/10 transition-colors" aria-label="Menu">
                 <svg class="w-6 h-6 text-[color-electric-400]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-3-3h12a2 2 0 012 2v6a2 2 0 01-2 2h-6"/></svg>
             </button>
-
-            <!-- Nav Links -->
             <div class="hidden md:flex items-center gap-8 text-sm font-medium">
-                <a href="#news" class="text-[color-muted] hover:text-[color-electric-400] transition-colors group">Actus Live</a>
-                <a href="#categories" class="text-[color-muted] hover:text-[color-electric-400] transition-colors group">Catégories</a>
+                <a href="#news" class="text-[color-muted] hover:text-[color-electric-400] transition-colors">Actus Live</a>
+                <a href="#categories" class="text-[color-muted] hover:text-[color-electric-400] transition-colors">Catégories</a>
             </div>
-
-            <!-- CTA / Status -->
             <div class="flex items-center gap-3">
                 <span class="px-3 py-1 rounded-full text-[text-xs] font-semibold bg-[color-electric-500]/10 text-[color-electric-400] border border-[color-electric-500]/20">
-                    <span class="w-2 h-2 rounded-full bg-[color-electric-500] animate-pulse"></span>
-                    Live
+                    <span class="w-2 h-2 rounded-full bg-[color-electric-500] animate-pulse"></span>Live
                 </span>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section — Impactant -->
+    <!-- Hero -->
     <section class="py-20 sm:py-28 lg:py-32 border-y border-[color-border]/30 bg-gradient-to-b from-[color-obsidian]/90 to-[color-obsidian]/95">
         <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_color-flash-100/15,_transparent)]"></div>
         <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 relative z-10 text-center">
-            <!-- Top Tag -->
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[color-electric-500]/12 border border-[color-electric-500]/25 text-[text-xs] font-bold uppercase tracking-widest mb-8 shadow-lg shadow-[color-electric-500]/15">
-                <span class="w-2 h-2 rounded-full bg-[color-electric-500] animate-pulse mr-1"></span>
-                Flux sportifs en direct
+                <span class="w-2 h-2 rounded-full bg-[color-electric-500] animate-pulse mr-1"></span>Flux sportifs en direct
             </div>
-
-            <!-- Main Heading -->
             <h1 class="text-5xl lg:text-7xl xl:text-8xl font-extrabold leading-[1.1] tracking-tighter mb-6"
                 style="background: linear-gradient(135deg, [color-electric-400], [color-electric-600]); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
                 L'actualité sportive<br/><span class="block text-[color-electric-600]">en temps réel</span>
             </h1>
-
-            <!-- Subtitle -->
-            <p class="text-[text-xs] text-[color-muted] uppercase tracking-widest mb-8"
-                style="letter-spacing:0.15em;">Filtré·e·s·par·catégorie· —· Mis·à·jour·tous·les·5·minutes</p>
-
-            <!-- Action Buttons -->
+            <p class="text-[text-xs] text-[color-muted] uppercase tracking-widest mb-8">Filtré·e·s·par·catégorie· —· Mis·à·jour·tous·les·5·minutes</p>
             <div class="flex flex-wrap justify-center gap-4">
                 <button onclick="fetchSportsNews()" class="px-8 py-4 rounded-full bg-[color-electric-500] text-[color-obsidian] font-bold text-sm font-extrabold hover:bg-[color-electric-400] transition-all shadow-2xl shadow-[color-electric-400]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color-electric-400] focus-visible:ring-offset-[color-obsidian] flex items-center gap-2">
-                    <svg class="w-4 h-5 animate-spin" viewBox="0 0 24 24" fill="none"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/></svg>
-                    Actualiser
+                    <svg class="w-4 h-5 animate-spin" viewBox="0 0 24 24" fill="none"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/></svg>Actualiser
                 </button>
                 <a href="#news" class="px-8 py-4 rounded-full border border-[color-electric-400]/30 text-[color-electric-400] font-bold text-sm font-medium hover:bg-[color-electric-400]/10 transition-all flex items-center gap-2">
-                    Voir le fil
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 18h14M5 6h14"/></svg>
+                    Voir le fil <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 18h14M5 6h14"/></svg>
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- Category Filters -->
+    <!-- Categories -->
     <section class="py-4 sm:py-6 border-y border-[color-border]/20 bg-[color-obsidian]/50">
         <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10">
             <div class="flex flex-wrap gap-2 justify-center" id="category-filters">
-                <button onclick="filterNews('all')" class="px-5 py-2.5 rounded-full text-[text-xs] font-semibold uppercase tracking-wider bg-[color-electric-500]/10 text-[color-electric-400] border border-[color-electric-500]/30 transition-all hover:bg-[color-electric-500]/15 hover:text-[color-electric-600]">
-                    Tous
-                </button>
+                <button onclick="filterNews('all')" class="px-5 py-2.5 rounded-full text-[text-xs] font-semibold uppercase tracking-wider bg-[color-electric-500]/10 text-[color-electric-400] border border-[color-electric-500]/30 transition-all hover:bg-[color-electric-500]/15 hover:text-[color-electric-600]">Tous</button>
                 <button onclick="filterNews('football')" class="px-5 py-2.5 rounded-full text-[text-xs] font-semibold uppercase tracking-wider bg-[color-obsidian]/50 text-[color-electric-400] border border-[color-electric-400]/30 hover:bg-[color-electric-400]/15 hover:text-[color-electric-600] transition-all">⚽ Football</button>
                 <button onclick="filterNews('tennis')" class="px-5 py-2.5 rounded-full text-[text-xs] font-semibold uppercase tracking-wider bg-[color-obsidian]/50 text-[color-electric-400] border border-[color-electric-400]/30 hover:bg-[color-electric-400]/15 hover:text-[color-electric-600] transition-all">🎾 Tennis</button>
                 <button onclick="filterNews('f1')" class="px-5 py-2.5 rounded-full text-[text-xs] font-semibold uppercase tracking-wider bg-[color-obsidian]/50 text-[color-electric-400] border border-[color-electric-400]/30 hover:bg-[color-electric-400]/15 hover:text-[color-electric-600] transition-all">🏎️ F1</button>
@@ -158,14 +93,12 @@
     <main id="news" class="py-6 sm:py-8 lg:py-12">
         <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 w-full">
             <div id="news-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-                <!-- Loader -->
                 <div id="initial-loader" class="col-span-center min-h-[300px] flex items-center justify-center">
                     <div class="w-14 h-14 rounded-2xl bg-[color-electric-500]/10 border border-[color-electric-500]/20 animate-spin flex items-center justify-center">
                         <svg class="w-8 h-8 text-[color-electric-400]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-3-3h12a2 2 0 012 2v6a2 2 0 01-2 2h-6"/></svg>
                     </div>
                     <p class="mt-3 text-[text-xs] text-[color-muted] uppercase tracking-wider">Chargement des flux RSS...</p>
                 </div>
-                <!-- Article template will go here -->
             </div>
         </div>
     </main>
@@ -174,18 +107,23 @@
     <footer class="py-6 sm:py-8 border-t border-[color-border]/20 bg-[color-obsidian]/80">
         <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-[text-xs] text-[color-muted] uppercase tracking-widest">© 2026 SportPulse. Design puissant & flux RSS sportifs.</p>
-            <div class="flex gap-4">
-                <a href="https://github.com/dev75008/test69" target="_blank" class="hover:text-[color-electric-400] transition-colors text-[text-xs] font-medium">GitHub</a>
-            </div>
+            <div class="flex gap-4"><a href="https://github.com/dev75008/test69" target="_blank" class="hover:text-[color-electric-400] transition-colors text-[text-xs] font-medium">GitHub</a></div>
         </div>
     </footer>
 
-    <!-- Scroll Reveal + Parallax subtlety -->
     <script>
-        // Reduced motion for accessibility
         const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-        
         let allArticles = [];
+
+        const demoArticles = [
+            { title: "Grand Prix de Formule 1 : Qualifications haletantes", link: "https://www.lequipe.fr/Formule-1", description: "Revivez les moments clés des qualifications avec une lutte serrée.", date: "15 min", source: "L'Équipe - F1", category: "f1" },
+            { title: "Ligue 1 : Le choc du weekend", link: "https://www.lequipe.fr/Football", description: "Une rencontre riche en buts et rebondissements.", date: "32 min", source: "L'Équipe - Foot", category: "football" },
+            { title: "Tennis : Tournoi des maîtres", link: "https://www.lequipe.fr/Tennis", description: "Un duel au sommet qui restera dans les annales.", date: "1h", source: "L'Équipe - Tennis", category: "tennis" },
+            { title: "NBA : Performance XXL de la nuit", link: "https://www.lequipe.fr/Basket", description: "Feuille de stats impressionnante et record personnel.", date: "2h", source: "L'Équipe - Basket", category: "basketball" },
+            { title: "Mercato d'hiver : rumeurs cadors", link: "https://www.lequipe.fr/Football", description: "Directeurs sportifs actifs en coulisses.", date: "3h", source: "L'Équipe - Foot", category: "football" },
+            { title: "Roland Garros 2027 : Nouveautés", link: "https://www.lequipe.fr/Tennis", description: "Grandes lignes des aménagements à venir.", date: "4h", source: "L'Équipe - Tennis", category: "tennis" }
+        ];
+
         const rssFeeds = [
             { name: "L'Équipe - Football", url: "https://www.lequipe.fr/rss/actu_rss_Football.xml", category: "football" },
             { name: "L'Équipe - Tennis", url: "https://www.lequipe.fr/rss/actu_rss_Tennis.xml", category: "tennis" },
@@ -203,10 +141,7 @@
             ];
             for (const proxy of proxies) {
                 try {
-                    const res = await fetch(proxy, { 
-                        signal: AbortSignal.timeout(8000),
-                        headers: { 'Accept': 'application/rss+xml, application/xml, text/xml' }
-                    });
+                    const res = await fetch(proxy, { signal: AbortSignal.timeout(8000) });
                     if (res.ok) {
                         const text = await res.text();
                         if (text && text.length > 50 && text.includes('<')) return text;
@@ -220,9 +155,8 @@
             const grid = document.getElementById('news-grid');
             const initialLoader = document.getElementById('initial-loader');
             initialLoader.classList.add('opacity-0');
-            
             allArticles = [];
-            
+
             for (const feed of rssFeeds) {
                 const xmlText = await fetchWithFallback(feed.url);
                 if (!xmlText) continue;
@@ -251,14 +185,13 @@
             }
 
             const gridContainer = document.getElementById('news-grid');
-            
             if (allArticles.length === 0) {
                 gridContainer.innerHTML = `
                     <div class="col-span-full py-16 text-center">
                         <div class="w-14 h-14 rounded-2xl bg-[color-electric-500]/10 border border-[color-electric-500]/20 animate-spin mb-4 flex items-center justify-center">
                             <svg class="w-8 h-8 text-[color-electric-400]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-3-3h12a2 2 0 012 2v6a2 2 0 01-2 2h-6"/></svg>
                         </div>
-                        <p class="text-[text-xs] text-[color-muted] uppercase tracking-wider">Aucun flux RSS détecté — mode article de démo affiché</p>
+                        <p class="text-[text-xs] text-[color-muted] uppercase tracking-wider">Flux RSS indisponible — articles de démonstration affichés</p>
                     </div>
                 `;
                 loadDemoArticles();
@@ -267,7 +200,7 @@
                     <article class="group bg-[color-obsidian]/50 backdrop-blur-sm rounded-2xl border border-[color-border]/10 p-5 hover:border-[color-electric-500]/20 transition-all hover:shadow-xl hover:shadow-[color-electric-400]/15 group-hover:-translate-y-1">
                         <div class="flex items-start gap-4">
                             <div class="w-10 h-10 rounded-xl bg-[color-electric-500]/10 flex items-center justify-center shrink-0">
-                                <svg class="w-5 h-5 text-[color-electric-400]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 1l4 6M15 1l4 6M9 5l12-6m9 6a2 2 0 012 2v4a2 2 0 01-2 2H15a2 2 0 01-2-2v-4"/></svg>
+                                <svg class="w-5 h-5 text-[color-electric-400]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 1l4 6M15 1l4 6M9 5l12-6m9 6a2 2 0 012 2v4a2 2 0 01-2 2H15a2 2 0 01-2-2v-4"/></svg>
                             </div>
                             <div class="flex-1 min-w-0">
                                 <p class="text-[text-xs] text-[color-muted] uppercase tracking-wider mb-1">${art.source}</p>
@@ -284,15 +217,29 @@
         }
 
         function loadDemoArticles() {
-            allArticles = [
-                { title: "Grand Prix de Formule 1 : Qualifications haletantes", link: "https://www.lequipe.fr/Formule-1", description: "Revivez les moments clés des qualifications avec une lutte serrée.", date: "15 min", source: "L'Équipe - F1", category: "f1" },
-                { title: "Ligue 1 : Le choc du weekend", link: "https://www.lequipe.fr/Football", description: "Une rencontre riche en buts et rebondissements.", date: "32 min", source: "L'Équipe - Foot", category: "football" },
-                { title: "Tennis : Tournoi des maîtres", link: "https://www.lequipe.fr/Tennis", description: "Un duel au sommet qui restera dans les annales.", date: "1h", source: "L'Équipe - Tennis", category: "tennis" },
-                { title: "NBA : Performance XXL de la nuit", link: "https://www.lequipe.fr/Basket", description: "Feuille de stats impressionnante et record personnel.", date: "2h", source: "L'Équipe - Basket", category: "basketball" },
-                { title: "Mercato d'hiver : rumeurs cadors", link: "https://www.lequipe.fr/Football", description: "Directeurs sportifs actifs en coulisses.", date: "3h", source: "L'Équipe - Foot", category: "football" },
-                { title: "Roland Garros 2027 : Nouveautés", link: "https://www.lequipe.fr/Tennis", description: "Grandes lignes des aménagements à venir.", date: "4h", source: "L'Équipe - Tennis", category: "tennis" }
-            ];
-            renderArticles(allArticles);
+            allArticles = demoArticles;
+            renderArticles(demoArticles);
+        }
+
+        function renderArticles(articles) {
+            const grid = document.getElementById('news-grid');
+            grid.innerHTML = articles.map(art => `
+                <article class="group bg-[color-obsidian]/50 backdrop-blur-sm rounded-2xl border border-[color-border]/10 p-5 hover:border-[color-electric-500]/20 transition-all hover:shadow-xl hover:shadow-[color-electric-400]/15 group-hover:-translate-y-1">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-[color-electric-500]/10 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5 text-[color-electric-400]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 1l4 6M15 1l4 6M9 5l12-6m9 6a2 2 0 012 2v4a2 2 0 01-2 2H15a2 2 0 01-2-2v-4"/></svg>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-[text-xs] text-[color-muted] uppercase tracking-wider mb-1">${art.source}</p>
+                            <h3 class="text-lg font-bold text-[color-electric-400] group-hover:text-[color-electric-300] transition-colors mb-1 leading-snug">
+                                <a href="${art.link}" target="_blank" rel="noopener" class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color-electric-400] focus-visible:ring-offset-[color-obsidian] transition-colors">${art.title}</a>
+                            </h3>
+                            <p class="text-sm text-[color-muted] line-clamp-2 mb-2">${art.description}</p>
+                            <p class="text-[text-xs] text-[color-muted]">${art.date}</p>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
         }
 
         function filterNews(category) {
@@ -307,7 +254,14 @@
             else renderArticles(allArticles.filter(a => a.category === category));
         }
 
-        // Initial launch
+        // Set data-cat attributes for filter buttons
+        document.querySelectorAll('#category-filters button').forEach((btn, i) => {
+            const cats = ['all','football','tennis','f1','basketball'];
+            btn.dataset.cat = cats[i];
+        });
+
+        // Initial launch — demo mode immediate, then try RSS
+        loadDemoArticles();
         fetchSportsNews();
     </script>
 </body>
