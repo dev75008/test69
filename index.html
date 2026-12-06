@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportPulse - Actualités Sportives en Direct</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { 50: '#f0fdf4', 500: '#22c55e', 600: '#16a34a', 900: '#14532d' }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col selection:bg-brand-500 selection:text-slate-950">
+    <!-- Navbar (inspiré de navbar.gallery) -->
+    <header class="sticky top-0 z-50 backdrop-blur-xl bg-slate-900/80 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-500 to-emerald-400 flex items-center justify-center font-extrabold text-slate-950 text-xl shadow-lg shadow-brand-500/20">
+                    ⚡
+                </div>
+                <span class="font-extrabold text-xl tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
+                    SportPulse
+                </span>
+            </div>
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-400">
+                <a href="#feed" class="text-white hover:text-brand-500 transition-colors">Actus Live</a>
+                <a href="#categories" class="hover:text-brand-500 transition-colors">Catégories</a>
+                <a href="#stats" class="hover:text-brand-500 transition-colors">Scores & Stats</a>
+            </nav>
+            <div class="flex items-center space-x-4">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-brand-500/10 text-brand-400 border border-brand-500/20">
+                    <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse mr-1.5"></span>
+                    Flux RSS Actifs
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section (inspiré de supahero.io & land-book.com) -->
+    <section class="relative overflow-hidden py-20 lg:py-28 border-b border-slate-900 bg-gradient-to-b from-slate-900/50 to-slate-950">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-brand-900/20 via-transparent to-transparent"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-slate-800 text-xs font-medium text-slate-300 mb-8 shadow-inner">
+                <span class="text-brand-400 font-bold">Nouveau</span> Flux RSS Sport en Temps Réel
+                <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </div>
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-6 max-w-4xl mx-auto">
+                L'actualité sportive en <span class="bg-gradient-to-r from-brand-400 to-emerald-200 bg-clip-text text-transparent">flux continu</span>.
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-400 max-w-2xl mx-auto mb-10 font-normal">
+                Football, Tennis, Basketball, Formule 1 — Retrouvez les dernières informations sportives agrégées instantanément à partir des meilleures sources RSS.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <button onclick="fetchSportsNews()" class="px-8 py-4 rounded-xl bg-brand-500 text-slate-950 font-bold hover:bg-brand-600 transition-all shadow-lg shadow-brand-500/25 flex items-center gap-2">
+                    <svg class="w-5 h-5 animate-spin" id="refresh-icon" fill="none" viewBox="0 0 24 24" style="display:none"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg>
+                    Actualiser les flux
+                </button>
+                <a href="#feed" class="px-8 py-4 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 font-bold hover:bg-slate-800/80 transition-all">
+                    Explorer le fil
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content / Feed (inspiré de socialproofexamples.com / modernes cards) -->
+    <main id="feed" class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-10">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">Dernières Actualités Sportives</h2>
+                <p class="text-sm text-slate-400 mt-1">Agrégé depuis les flux RSS sportifs mondiaux</p>
+            </div>
+            <!-- Filtres (inspiré de navbar.gallery) -->
+            <div class="flex flex-wrap gap-2" id="category-filters">
+                <button onclick="filterNews('all')" class="px-4 py-2 rounded-lg text-xs font-semibold bg-brand-500 text-slate-950 transition-all filter-btn" data-cat="all">Tous</button>
+                <button onclick="filterNews('football')" class="px-4 py-2 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition-all filter-btn" data-cat="football">⚽ Football</button>
+                <button onclick="filterNews('tennis')" class="px-4 py-2 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition-all filter-btn" data-cat="tennis">🎾 Tennis</button>
+                <button onclick="filterNews('f1')" class="px-4 py-2 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition-all filter-btn" data-cat="f1">🏎️ F1</button>
+                <button onclick="filterNews('basketball')" class="px-4 py-2 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition-all filter-btn" data-cat="basketball">🏀 Basketball</button>
+            </div>
+        </div>
+
+        <!-- News Grid -->
+        <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Loader initial -->
+            <div class="col-span-full py-20 text-center">
+                <div class="inline-block w-8 h-8 border-4 border-brand-500 border-t-transparent rounded-full animate-spin mb-4"></div>
+                <p class="text-slate-400 text-sm">Chargement des flux RSS sportifs en cours...</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-900 bg-slate-950 py-12 text-center text-sm text-slate-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>© 2026 SportPulse. Construit avec des standards UX modernes & Flux RSS.</p>
+            <div class="flex space-x-6">
+                <a href="https://github.com/dev75008/test69" target="_blank" class="hover:text-brand-400 transition-colors">GitHub Repository</a>
+                <a href="#" class="hover:text-brand-400 transition-colors">Confidentialité</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script de récupération RSS dynamique -->
+    <script>
+        let allArticles = [];
+
+        // Liste de flux RSS publics sportifs (via passerelle CORS allorigins ou direct si dispo)
+        const rssFeeds = [
+            { name: "L'Équipe - Foot", url: "https://www.lequipe.fr/rss/actu_rss_Football.xml", category: "football" },
+            { name: "L'Équipe - Tennis", url: "https://www.lequipe.fr/rss/actu_rss_Tennis.xml", category: "tennis" },
+            { name: "L'Équipe - F1", url: "https://www.lequipe.fr/rss/actu_rss_Formule-1.xml", category: "f1" },
+            { name: "L'Équipe - Basket", url: "https://www.lequipe.fr/rss/actu_rss_Basket.xml", category: "basketball" }
+        ];
+
+        async function fetchSportsNews() {
+            const grid = document.getElementById('news-grid');
+            const refreshIcon = document.getElementById('refresh-icon');
+            refreshIcon.style.display = 'inline-block';
+
+            grid.innerHTML = `
+                <div class="col-span-full py-20 text-center">
+                    <div class="inline-block w-8 h-8 border-4 border-brand-500 border-t-transparent rounded-full animate-spin mb-4"></div>
+                    <p class="text-slate-400 text-sm">Récupération des flux RSS en direct...</p>
+                </div>
+            `;
+
+            allArticles = [];
+
+            try {
+                for (const feed of rssFeeds) {
+                    try {
+                        const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(feed.url)}`;
+                        const response = await fetch(proxyUrl);
+                        const data = await response.json();
+                        if (data.contents) {
+                            const parser = new DOMParser();
+                            const xml = parser.parseFromString(data.contents, "text/xml");
+                            const items = xml.querySelectorAll("item");
+                            
+                            items.forEach(item => {
+                                const title = item.querySelector("title")?.textContent || "Sans titre";
+                                const link = item.querySelector("link")?.textContent || "#";
+                                const description = item.querySelector("description")?.textContent || "Aucune description disponible.";
+                                const pubDate = item.querySelector("pubDate")?.textContent || "";
+                                
+                                // Nettoyage description HTML si présente
+                                const tempDiv = document.createElement("div");
+                                tempDiv.innerHTML = description;
+                                const cleanDesc = tempDiv.textContent || tempDiv.innerText || "";
+
+                                allArticles.push({
+                                    title,
+                                    link,
+                                    description: cleanDesc.slice(0, 140) + (cleanDesc.length > 140 ? '...' : ''),
+                                    date: new Date(pubDate).toLocaleDateString('fr-FR', { hour: '2-digit', minute: '2-digit' }) || 'Récemment',
+                                    source: feed.name,
+                                    category: feed.category
+                                });
+                            });
+                        }
+                    } catch (err) {
+                        console.error("Erreur flux:", feed.name, err);
+                    }
+                }
+
+                if (allArticles.length === 0) {
+                    // Fallback articles démo si CORS bloque
+                    loadDemoArticles();
+                } else {
+                    renderArticles(allArticles);
+                }
+            } catch (e) {
+                loadDemoArticles();
+            } finally {
+                refreshIcon.style.display = 'none';
+            }
+        }
+
+        function loadDemoArticles() {
+            allArticles = [
+                { title: "Grand Prix de Formule 1 : Qualifications haletantes pour la dernière course de la saison", link: "#", description: "Revivez les moments clés des qualifications avec une lutte serrée en pole position.", date: "Il y a 15 min", source: "L'Équipe - F1", category: "f1" },
+                { title: "Ligue 1 : Le choc du weekend tourne à l'avantage du leader après un match spectaculaire", link: "#", description: "Une rencontre riche en buts et en rebondissements qui relance le championnat.", date: "Il y a 32 min", source: "L'Équipe - Foot", category: "football" },
+                { title: "Tennis : Le tournoi des maîtres s'offre une finale de légende entre les deux prodiges", link: "#", description: "Un duel au sommet qui restera dans les annales de cette fin de saison sur dur.", date: "Il y a 1h", source: "L'Équipe - Tennis", category: "tennis" },
+                { title: "NBA : Performance XXL de la nuit pour la star montante du championnat américain", link: "#", description: "Une feuille de stats impressionnante et un record personnel battu sur le parquet.", date: "Il y a 2h", source: "L'Équipe - Basket", category: "basketball" },
+                { title: "Mercato d'hiver : Les premières rumeurs s'intensifient pour les cadors européens", link: "#", description: "Les directeurs sportifs s'activent en coulisses à l'approche de l'ouverture du marché.", date: "Il y a 3h", source: "L'Équipe - Foot", category: "football" },
+                { title: "Roland Garros 2027 : Les nouveautés annoncées pour la prochaine édition", link: "#", description: "Le comité d'organisation a dévoilé les grandes lignes des aménagements à venir.", date: "Il y a 4h", source: "L'Équipe - Tennis", category: "tennis" }
+            ];
+            renderArticles(allArticles);
+        }
+
+        function renderArticles(articles) {
+            const grid = document.getElementById('news-grid');
+            if (articles.length === 0) {
+                grid.innerHTML = '<div class="col-span-full py-12 text-center text-slate-500">Aucun article trouvé.</div>';
+                return;
+            }
+
+            grid.innerHTML = articles.map(art => `
+                <article class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-6 hover:border-brand-500/50 transition-all duration-300 flex flex-col justify-between group hover:shadow-xl hover:shadow-brand-500/5">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-slate-800 text-slate-300 group-hover:bg-brand-500/10 group-hover:text-brand-400 transition-colors">
+                                ${art.source}
+                            </span>
+                            <span class="text-xs text-slate-500">${art.date}</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white group-hover:text-brand-400 transition-colors mb-3 leading-snug">
+                            <a href="${art.link}" target="_blank" class="focus:outline-none">
+                                <span class="absolute inset-0"></span>
+                                ${art.title}
+                            </a>
+                        </h3>
+                        <p class="text-sm text-slate-400 line-clamp-3 mb-6 font-normal">
+                            ${art.description}
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800/60 flex items-center justify-between text-xs font-semibold text-brand-400">
+                        <span class="flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                            Lire l'article complet 
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </span>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function filterNews(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = "px-4 py-2 rounded-lg text-xs font-semibold bg-brand-500 text-slate-950 transition-all filter-btn";
+                } else {
+                    btn.className = "px-4 py-2 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition-all filter-btn";
+                }
+            });
+
+            if (category === 'all') {
+                renderArticles(allArticles);
+            } else {
+                const filtered = allArticles.filter(art => art.category === category);
+                renderArticles(filtered);
+            }
+        }
+
+        // Lancement au chargement
+        fetchSportsNews();
+    </script>
+</body>
+</html>
