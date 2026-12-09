@@ -1,268 +1,469 @@
 <!DOCTYPE html>
-<html lang="fr" class="dark">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SportPulse — Actualités Sportives en Direct</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        'obsidian': {50: '#101820', 100: '#141d27', 200: '#182130', 300: '#1c2536', 400: '#202a42', 500: '#242f3e', 600: '#2a3548', 700: '#303b58', 800: '#3a456a', 900: '#4a557a', 950: '#1a2232'},
-                        'electric': {50: '#fffffd', 100: '#efffeb', 200: '#ccffdc', 300: '#a3ffd6', 400: '#76ffcb', 500: '#46e0c8', 600: '#3dd6c6', 700: '#33c4b8', 800: '#2ab3a7', 900: '#239a94', 950: '#1e887d'},
-                        'flash': {50: '#fffbfe', 100: '#ffeaf0', 200: '#ffccde', 300: '#ff99c8', 400: '#ff66aa', 500: '#ff3399', 600: '#cc0099', 700: '#a30088', 800: '#7a0073', 900: '#52005a', 950: '#2a0033'},
-                        border: '#3a456a',
-                        muted: '#8892b0',
-                        subtle: '#1e273e'
-                    },
-                    fontFamily: { 'sans': ['Plus Jakarta Sans', 'Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial'] }
-                }
-            }
-        }
-    </script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <style>
-        :root * { font-family: 'Plus Jakarta Sans', sans-serif !important; }
-        body { font-family: 'Plus Jakarta Sans', sans-serif !important; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horizons — Paysages d'exception</title>
+<meta name="description" content="Horizons, une galerie de paysages spectaculaires : montagnes, mer, forêt, lac, désert, aurore boréale. Site généré en Rust.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --fond: #0b0e13;
+  --fond-doux: #12161f;
+  --carte: #161b26;
+  --texte: #f4efe6;
+  --texte-doux: #b9b3a6;
+  --or: #d9a441;
+  --or-clair: #f0c268;
+  --ligne: rgba(244, 239, 230, 0.14);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--fond);
+  color: var(--texte);
+  font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+
+/* ---------- Hero plein écran ---------- */
+.hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 6rem 1.5rem 4rem;
+  position: relative;
+  background: linear-gradient(180deg, rgba(11,14,19,0.25) 0%, rgba(11,14,19,0.55) 65%, var(--fond) 100%), url("https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=2400&q=85&auto=format&fit=crop") center/cover no-repeat;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(11,14,19,0.45) 100%);
+  pointer-events: none;
+}
+.hero > * { position: relative; z-index: 1; }
+.sur-titre {
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--or-clair);
+  margin-bottom: 1.4rem;
+}
+.hero h1 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(3.2rem, 9vw, 7rem);
+  line-height: 1.02;
+  letter-spacing: 0.01em;
+}
+.hero h1 em { font-style: italic; color: var(--or-clair); }
+.hero p {
+  max-width: 34rem;
+  margin: 1.6rem auto 2.4rem;
+  color: #e8e2d4;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+}
+.bouton {
+  display: inline-block;
+  padding: 0.95rem 2.2rem;
+  border: 1px solid var(--or);
+  border-radius: 999px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  background: rgba(217, 164, 65, 0.16);
+  backdrop-filter: blur(6px);
+  transition: background 0.25s, transform 0.25s;
+}
+.bouton:hover { background: rgba(217, 164, 65, 0.38); transform: translateY(-2px); }
+.defiler {
+  position: absolute;
+  bottom: 1.6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+  text-decoration: none;
+}
+
+/* ---------- Sections ---------- */
+section { padding: 5.5rem 1.5rem; max-width: 1200px; margin: 0 auto; }
+.titre-section {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.1;
+  margin-bottom: 0.8rem;
+}
+.titre-section em { font-style: italic; color: var(--or-clair); }
+.sous-titre { color: var(--texte-doux); max-width: 38rem; margin-bottom: 2.5rem; }
+
+/* ---------- Filtres ---------- */
+.filtres { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2.2rem; }
+.filtre {
+  padding: 0.55rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid var(--ligne);
+  background: transparent;
+  color: var(--texte-doux);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.filtre:hover { border-color: var(--or); color: var(--texte); }
+.filtre.actif { background: var(--or); border-color: var(--or); color: #14100a; font-weight: 700; }
+
+/* ---------- Galerie ---------- */
+.galerie {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.6rem;
+}
+.carte {
+  background: var(--carte);
+  border: 1px solid var(--ligne);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.carte:hover {
+  transform: translateY(-6px);
+  border-color: rgba(217, 164, 65, 0.55);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+}
+.carte img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.carte:hover img { transform: scale(1.05); }
+.carte .corps { padding: 1.4rem 1.5rem 1.6rem; }
+.etiquette {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--or-clair);
+  margin-bottom: 0.5rem;
+}
+.carte h3 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+.carte .lieu { color: var(--texte-doux); font-size: 0.92rem; margin: 0.25rem 0 0.7rem; }
+.carte p { color: #d8d2c4; font-size: 0.96rem; }
+.carte.masquee { display: none; }
+
+/* ---------- Citation ---------- */
+.citation { text-align: center; background: var(--fond-doux); border-top: 1px solid var(--ligne); border-bottom: 1px solid var(--ligne); }
+.citation blockquote {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.5rem, 3.5vw, 2.3rem);
+  line-height: 1.35;
+  max-width: 46rem;
+  margin: 0 auto;
+}
+.citation cite { display: block; margin-top: 1.2rem; font-style: normal; color: var(--texte-doux); letter-spacing: 0.2em; text-transform: uppercase; font-size: 0.8rem; }
+
+/* ---------- Pied de page ---------- */
+footer { padding: 3rem 1.5rem 6rem; text-align: center; color: var(--texte-doux); font-size: 0.9rem; }
+footer a { color: var(--or-clair); }
+
+/* ---------- Son du vent ---------- */
+.bouton-vent {
+  position: fixed;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.8rem 1.3rem;
+  border-radius: 999px;
+  border: 1px solid rgba(217, 164, 65, 0.7);
+  background: rgba(11, 14, 19, 0.85);
+  color: var(--texte);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  transition: background 0.25s, transform 0.25s;
+}
+.bouton-vent:hover { background: rgba(217, 164, 65, 0.3); transform: translateY(-2px); }
+.bouton-vent .icone { font-size: 1.15rem; }
+.bouton-vent.actif { background: var(--or); color: #14100a; border-color: var(--or); }
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 5.5rem;
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(11, 14, 19, 0.92);
+  border: 1px solid rgba(217, 164, 65, 0.6);
+  color: var(--texte);
+  padding: 0.7rem 1.3rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s;
+  z-index: 50;
+  white-space: nowrap;
+}
+.toast.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (max-width: 640px) {
+  section { padding: 3.5rem 1.1rem; }
+  .carte img { height: 220px; }
+  .bouton-vent { right: 0.8rem; bottom: 0.8rem; padding: 0.7rem 1rem; font-size: 0.85rem; }
+}
+</style>
 </head>
-<body class="bg-[color:obsidian] text-[color-electric-400] selection:bg-[color-electric-400] selection:text-[color-obsidian]">
-    
-    <!-- Navbar -->
-    <nav class="fixed top-0 left-0 right-0 z-50 px-6 py-4 sm:px-8 lg:px-12 border-b border-[color-border]/40 backdrop-blur-[80%] bg-[color-obsidian]/90">
-        <div class="max-w-7xl mx-auto flex items-center justify-between gap-3 sm:gap-6">
-            <div class="flex items-center gap-2">
-                <div class="w-10 h-10 rounded-xl bg-[color-electric-500] flex items-center justify-center font-extralight text-[color-obsidian] text-2xl drop-shadow-[0_0_20px_rgba(34,197,94,0.5)]">⚡</div>
-                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tighter bg-gradient-to-r from-[color-electric-400] to-[color-electric-600] bg-clip-text text-transparent">SportPulse</h1>
-            </div>
-            <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg hover:bg-[color-electric-500]/10 transition-colors" aria-label="Menu">
-                <svg class="w-6 h-6 text-[color-electric-400]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-3-3h12a2 2 0 012 2v6a2 2 0 01-2 2h-6"/></svg>
-            </button>
-            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
-                <a href="#news" class="text-[color-muted] hover:text-[color-electric-400] transition-colors">Actus Live</a>
-                <a href="#categories" class="text-[color-muted] hover:text-[color-electric-400] transition-colors">Catégories</a>
-            </div>
-            <div class="flex items-center gap-3">
-                <span class="px-3 py-1 rounded-full text-[text-xs] font-semibold bg-[color-electric-500]/10 text-[color-electric-400] border border-[color-electric-500]/20">
-                    <span class="w-2 h-2 rounded-full bg-[color-electric-500] animate-pulse"></span>Live
-                </span>
-            </div>
-        </div>
-    </nav>
+<body>
 
-    <!-- Hero -->
-    <section class="py-20 sm:py-28 lg:py-32 border-y border-[color-border]/30 bg-gradient-to-b from-[color-obsidian]/90 to-[color-obsidian]/95">
-        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_color-flash-100/15,_transparent)]"></div>
-        <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 relative z-10 text-center">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[color-electric-500]/12 border border-[color-electric-500]/25 text-[text-xs] font-bold uppercase tracking-widest mb-8 shadow-lg shadow-[color-electric-500]/15">
-                <span class="w-2 h-2 rounded-full bg-[color-electric-500] animate-pulse mr-1"></span>Flux sportifs en direct
-            </div>
-            <h1 class="text-5xl lg:text-7xl xl:text-8xl font-extrabold leading-[1.1] tracking-tighter mb-6"
-                style="background: linear-gradient(135deg, [color-electric-400], [color-electric-600]); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
-                L'actualité sportive<br/><span class="block text-[color-electric-600]">en temps réel</span>
-            </h1>
-            <p class="text-[text-xs] text-[color-muted] uppercase tracking-widest mb-8">Filtré·e·s·par·catégorie· —· Mis·à·jour·tous·les·5·minutes</p>
-            <div class="flex flex-wrap justify-center gap-4">
-                <button onclick="fetchSportsNews()" class="px-8 py-4 rounded-full bg-[color-electric-500] text-[color-obsidian] font-bold text-sm font-extrabold hover:bg-[color-electric-400] transition-all shadow-2xl shadow-[color-electric-400]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color-electric-400] focus-visible:ring-offset-[color-obsidian] flex items-center gap-2">
-                    <svg class="w-4 h-5 animate-spin" viewBox="0 0 24 24" fill="none"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/></svg>Actualiser
-                </button>
-                <a href="#news" class="px-8 py-4 rounded-full border border-[color-electric-400]/30 text-[color-electric-400] font-bold text-sm font-medium hover:bg-[color-electric-400]/10 transition-all flex items-center gap-2">
-                    Voir le fil <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 18h14M5 6h14"/></svg>
-                </a>
-            </div>
-        </div>
-    </section>
+<header class="hero">
+  <p class="sur-titre">Galerie de paysages</p>
+  <h1>Horizons<br><em>d'exception</em></h1>
+  <p>Des montagnes dorées aux dunes du désert, des forêts de lumière aux aurores boréales : huit paysages spectaculaires, réunis dans une seule page.</p>
+  <a class="bouton" href="#galerie">Explorer la galerie</a>
+  <a class="defiler" href="#galerie">Défiler ↓</a>
+</header>
 
-    <!-- Categories -->
-    <section class="py-4 sm:py-6 border-y border-[color-border]/20 bg-[color-obsidian]/50">
-        <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10">
-            <div class="flex flex-wrap gap-2 justify-center" id="category-filters">
-                <button onclick="filterNews('all')" class="px-5 py-2.5 rounded-full text-[text-xs] font-semibold uppercase tracking-wider bg-[color-electric-500]/10 text-[color-electric-400] border border-[color-electric-500]/30 transition-all hover:bg-[color-electric-500]/15 hover:text-[color-electric-600]">Tous</button>
-                <button onclick="filterNews('football')" class="px-5 py-2.5 rounded-full text-[text-xs] font-semibold uppercase tracking-wider bg-[color-obsidian]/50 text-[color-electric-400] border border-[color-electric-400]/30 hover:bg-[color-electric-400]/15 hover:text-[color-electric-600] transition-all">⚽ Football</button>
-                <button onclick="filterNews('tennis')" class="px-5 py-2.5 rounded-full text-[text-xs] font-semibold uppercase tracking-wider bg-[color-obsidian]/50 text-[color-electric-400] border border-[color-electric-400]/30 hover:bg-[color-electric-400]/15 hover:text-[color-electric-600] transition-all">🎾 Tennis</button>
-                <button onclick="filterNews('f1')" class="px-5 py-2.5 rounded-full text-[text-xs] font-semibold uppercase tracking-wider bg-[color-obsidian]/50 text-[color-electric-400] border border-[color-electric-400]/30 hover:bg-[color-electric-400]/15 hover:text-[color-electric-600] transition-all">🏎️ F1</button>
-                <button onclick="filterNews('basketball')" class="px-5 py-2.5 rounded-full text-[text-xs] font-semibold uppercase tracking-wider bg-[color-obsidian]/50 text-[color-electric-400] border border-[color-electric-400]/30 hover:bg-[color-electric-400]/15 hover:text-[color-electric-600] transition-all">🏀 Basketball</button>
-            </div>
-        </div>
-    </section>
+<main>
+  <section id="galerie">
+    <h2 class="titre-section">La galerie, <em>en pleine lumière</em></h2>
+    <p class="sous-titre">Chaque photographie est choisie pour sa lumière : lever de soleil, heure dorée, ciel d'orage ou nuit polaire. Filtrez par ambiance et laissez-vous porter.</p>
+    <div class="filtres">
+<button class="filtre actif" data-categorie="Toutes">Toutes</button>
+<button class="filtre" data-categorie="Montagne">Montagne</button>
+<button class="filtre" data-categorie="Lac">Lac</button>
+<button class="filtre" data-categorie="Forêt">Forêt</button>
+<button class="filtre" data-categorie="Mer">Mer</button>
+<button class="filtre" data-categorie="Désert">Désert</button>
+<button class="filtre" data-categorie="Aurore">Aurore</button>
+<button class="filtre" data-categorie="Cascade">Cascade</button>
+    </div>
+    <div class="galerie">
+<article class="carte" data-categorie="Montagne">
+<img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=80&auto=format&fit=crop" alt="Le Sommet doré — Alpes, Suisse" loading="lazy">
+<div class="corps">
+<span class="etiquette">Montagne</span>
+<h3>Le Sommet doré</h3>
+<p class="lieu">Alpes, Suisse</p>
+<p>Un pic rocheux baigné de lumière dorée au lever du jour, au-dessus d'une mer de nuages.</p>
+</div>
+</article>
+<article class="carte" data-categorie="Lac">
+<img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1600&q=80&auto=format&fit=crop" alt="Le Lac miroir — Banff, Canada" loading="lazy">
+<div class="corps">
+<span class="etiquette">Lac</span>
+<h3>Le Lac miroir</h3>
+<p class="lieu">Banff, Canada</p>
+<p>Au coucher du soleil, le lac reflète les montagnes comme un miroir parfait.</p>
+</div>
+</article>
+<article class="carte" data-categorie="Forêt">
+<img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1600&q=80&auto=format&fit=crop" alt="La Forêt de lumière — Forêt tempérée" loading="lazy">
+<div class="corps">
+<span class="etiquette">Forêt</span>
+<h3>La Forêt de lumière</h3>
+<p class="lieu">Forêt tempérée</p>
+<p>Des rayons de soleil percent la canopée et dessinent des colonnes de lumière entre les troncs.</p>
+</div>
+</article>
+<article class="carte" data-categorie="Mer">
+<img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&q=80&auto=format&fit=crop" alt="La Plage turquoise — Mer des Caraïbes" loading="lazy">
+<div class="corps">
+<span class="etiquette">Mer</span>
+<h3>La Plage turquoise</h3>
+<p class="lieu">Mer des Caraïbes</p>
+<p>Sable blanc, eau turquoise et lumière éclatante : la mer dans toute sa pureté.</p>
+</div>
+</article>
+<article class="carte" data-categorie="Désert">
+<img src="https://images.unsplash.com/photo-1473580044384-7ba9967e16a0?w=1600&q=80&auto=format&fit=crop" alt="Les Dunes du désert — Sahara" loading="lazy">
+<div class="corps">
+<span class="etiquette">Désert</span>
+<h3>Les Dunes du désert</h3>
+<p class="lieu">Sahara</p>
+<p>Des dunes sculptées par le vent, sous une lumière chaude qui embrase le sable.</p>
+</div>
+</article>
+<article class="carte" data-categorie="Aurore">
+<img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=1600&q=80&auto=format&fit=crop" alt="L'Aurore boréale — Laponie" loading="lazy">
+<div class="corps">
+<span class="etiquette">Aurore</span>
+<h3>L'Aurore boréale</h3>
+<p class="lieu">Laponie</p>
+<p>Des voiles verts et violets dansent dans le ciel nocturne au-dessus des terres gelées.</p>
+</div>
+</article>
+<article class="carte" data-categorie="Cascade">
+<img src="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?w=1600&q=80&auto=format&fit=crop" alt="La Cascade — Vallée verdoyante" loading="lazy">
+<div class="corps">
+<span class="etiquette">Cascade</span>
+<h3>La Cascade</h3>
+<p class="lieu">Vallée verdoyante</p>
+<p>L'eau se jette dans un écrin de verdure, dans un souffle de fraîcheur et de brume.</p>
+</div>
+</article>
+<article class="carte" data-categorie="Montagne">
+<img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1600&q=80&auto=format&fit=crop" alt="La Brume du matin — Montagnes brumeuses" loading="lazy">
+<div class="corps">
+<span class="etiquette">Montagne</span>
+<h3>La Brume du matin</h3>
+<p class="lieu">Montagnes brumeuses</p>
+<p>Au petit matin, la brume s'accroche aux vallées et adoucit les sommets d'une lumière d'or.</p>
+</div>
+</article>
+    </div>
+  </section>
 
-    <!-- News Grid -->
-    <main id="news" class="py-6 sm:py-8 lg:py-12">
-        <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 w-full">
-            <div id="news-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-                <div id="initial-loader" class="col-span-center min-h-[300px] flex items-center justify-center">
-                    <div class="w-14 h-14 rounded-2xl bg-[color-electric-500]/10 border border-[color-electric-500]/20 animate-spin flex items-center justify-center">
-                        <svg class="w-8 h-8 text-[color-electric-400]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-3-3h12a2 2 0 012 2v6a2 2 0 01-2 2h-6"/></svg>
-                    </div>
-                    <p class="mt-3 text-[text-xs] text-[color-muted] uppercase tracking-wider">Chargement des flux RSS...</p>
-                </div>
-            </div>
-        </div>
-    </main>
+  <section class="citation">
+    <blockquote>« La nature ne se presse pas, et pourtant tout s'y accomplit. »</blockquote>
+    <cite>— Lao Tseu</cite>
+  </section>
+</main>
 
-    <!-- Footer -->
-    <footer class="py-6 sm:py-8 border-t border-[color-border]/20 bg-[color-obsidian]/80">
-        <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p class="text-[text-xs] text-[color-muted] uppercase tracking-widest">© 2026 SportPulse. Design puissant & flux RSS sportifs.</p>
-            <div class="flex gap-4"><a href="https://github.com/dev75008/test69" target="_blank" class="hover:text-[color-electric-400] transition-colors text-[text-xs] font-medium">GitHub</a></div>
-        </div>
-    </footer>
+<footer>
+  <p>Horizons — site vitrine généré en Rust (<code>cargo run</code> régénère cette page).</p>
+  <p>Photographies : <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> — libres d'utilisation.</p>
+</footer>
 
-    <script>
-        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-        let allArticles = [];
+<button id="bouton-vent" class="bouton-vent" type="button" aria-pressed="false">
+  <span class="icone">🌬️</span><span id="libelle-vent">Activer le son du vent</span>
+</button>
+<div id="toast-vent" class="toast" role="status"></div>
 
-        const demoArticles = [
-            { title: "Grand Prix de Formule 1 : Qualifications haletantes", link: "https://www.lequipe.fr/Formule-1", description: "Revivez les moments clés des qualifications avec une lutte serrée.", date: "15 min", source: "L'Équipe - F1", category: "f1" },
-            { title: "Ligue 1 : Le choc du weekend", link: "https://www.lequipe.fr/Football", description: "Une rencontre riche en buts et rebondissements.", date: "32 min", source: "L'Équipe - Foot", category: "football" },
-            { title: "Tennis : Tournoi des maîtres", link: "https://www.lequipe.fr/Tennis", description: "Un duel au sommet qui restera dans les annales.", date: "1h", source: "L'Équipe - Tennis", category: "tennis" },
-            { title: "NBA : Performance XXL de la nuit", link: "https://www.lequipe.fr/Basket", description: "Feuille de stats impressionnante et record personnel.", date: "2h", source: "L'Équipe - Basket", category: "basketball" },
-            { title: "Mercato d'hiver : rumeurs cadors", link: "https://www.lequipe.fr/Football", description: "Directeurs sportifs actifs en coulisses.", date: "3h", source: "L'Équipe - Foot", category: "football" },
-            { title: "Roland Garros 2027 : Nouveautés", link: "https://www.lequipe.fr/Tennis", description: "Grandes lignes des aménagements à venir.", date: "4h", source: "L'Équipe - Tennis", category: "tennis" }
-        ];
+<script>
+(function () {
+  // ---------- Filtres de la galerie ----------
+  var boutons = document.querySelectorAll(".filtre");
+  boutons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      boutons.forEach(function (b) { b.classList.remove("actif"); });
+      btn.classList.add("actif");
+      var cat = btn.dataset.categorie;
+      document.querySelectorAll(".carte").forEach(function (carte) {
+        carte.classList.toggle("masquee", cat !== "Toutes" && carte.dataset.categorie !== cat);
+      });
+    });
+  });
 
-        const rssFeeds = [
-            { name: "L'Équipe - Football", url: "https://www.lequipe.fr/rss/actu_rss_Football.xml", category: "football" },
-            { name: "L'Équipe - Tennis", url: "https://www.lequipe.fr/rss/actu_rss_Tennis.xml", category: "tennis" },
-            { name: "L'Équipe - Formule 1", url: "https://www.lequipe.fr/rss/actu_rss_Formule-1.xml", category: "f1" },
-            { name: "L'Équipe - Basket", url: "https://www.lequipe.fr/rss/actu_rss_Basket.xml", category: "basketball" },
-            { name: "RMC Sport - Football", url: "https://rmcsport.bfmtv.com/rss/football/", category: "football" },
-            { name: "Eurosport - Tennis", url: "https://www.eurosport.fr/rss/tennis.xml", category: "tennis" }
-        ];
+  // ---------- Son de vent du désert (Web Audio API) ----------
+  var bouton = document.getElementById("bouton-vent");
+  var libelle = document.getElementById("libelle-vent");
+  var toast = document.getElementById("toast-vent");
+  var contexte = null, gainPrincipal = null, enMarche = false, refuse = false, toastTimer = null;
 
-        async function fetchWithFallback(feedUrl) {
-            const proxies = [
-                `https://corsproxy.io/?${encodeURIComponent(feedUrl)}`,
-                `https://api.allorigins.win/raw?url=${encodeURIComponent(feedUrl)}`,
-                `https://r.jina.ai/http://${encodeURIComponent(feedUrl)}`
-            ];
-            for (const proxy of proxies) {
-                try {
-                    const res = await fetch(proxy, { signal: AbortSignal.timeout(8000) });
-                    if (res.ok) {
-                        const text = await res.text();
-                        if (text && text.length > 50 && text.includes('<')) return text;
-                    }
-                } catch (e) { continue; }
-            }
-            return null;
-        }
+  function afficherToast(message) {
+    toast.textContent = message;
+    toast.classList.add("visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove("visible"); }, 3200);
+  }
 
-        async function fetchSportsNews() {
-            const grid = document.getElementById('news-grid');
-            const initialLoader = document.getElementById('initial-loader');
-            initialLoader.classList.add('opacity-0');
-            allArticles = [];
+  function creerVent() {
+    contexte = new (window.AudioContext || window.webkitAudioContext)();
+    // Bruit blanc en boucle (4 secondes), source de tout le son.
+    var duree = 4 * contexte.sampleRate;
+    var tampon = contexte.createBuffer(1, duree, contexte.sampleRate);
+    var donnees = tampon.getChannelData(0);
+    for (var i = 0; i < duree; i++) { donnees[i] = Math.random() * 2 - 1; }
+    var source = contexte.createBufferSource();
+    source.buffer = tampon;
+    source.loop = true;
 
-            for (const feed of rssFeeds) {
-                const xmlText = await fetchWithFallback(feed.url);
-                if (!xmlText) continue;
-                try {
-                    const parser = new DOMParser();
-                    const xml = parser.parseFromString(xmlText, "text/xml");
-                    if (xml.querySelector('parsererror')) continue;
-                    const items = xml.querySelectorAll("item");
-                    if (items.length === 0) continue;
-                    items.forEach(item => {
-                        const title = item.querySelector("title")?.textContent?.trim() || "Sans titre";
-                        const link = item.querySelector("link")?.textContent?.trim() || "#";
-                        const description = item.querySelector("description")?.textContent?.trim() || "";
-                        const pubDate = item.querySelector("pubDate")?.textContent?.trim() || "";
-                        const tempDiv = document.createElement("div");
-                        tempDiv.innerHTML = description;
-                        const cleanDesc = (tempDiv.textContent || tempDiv.innerText || "").trim();
-                        allArticles.push({
-                            title, link,
-                            description: cleanDesc.slice(0, 160) + (cleanDesc.length > 160 ? '…' : ''),
-                            date: pubDate ? new Date(pubDate).toLocaleString('fr-FR', { hour: '2-digit', minute: '2-digit' }) : 'Récent',
-                            source: feed.name, category: feed.category
-                        });
-                    });
-                } catch (e) { /* ignore */ }
-            }
+    // Filtre passe-bas : le vent est un bruit grave et doux.
+    var filtre = contexte.createBiquadFilter();
+    filtre.type = "lowpass";
+    filtre.frequency.value = 420;
+    filtre.Q.value = 0.6;
 
-            const gridContainer = document.getElementById('news-grid');
-            if (allArticles.length === 0) {
-                gridContainer.innerHTML = `
-                    <div class="col-span-full py-16 text-center">
-                        <div class="w-14 h-14 rounded-2xl bg-[color-electric-500]/10 border border-[color-electric-500]/20 animate-spin mb-4 flex items-center justify-center">
-                            <svg class="w-8 h-8 text-[color-electric-400]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-3-3h12a2 2 0 012 2v6a2 2 0 01-2 2h-6"/></svg>
-                        </div>
-                        <p class="text-[text-xs] text-[color-muted] uppercase tracking-wider">Flux RSS indisponible — articles de démonstration affichés</p>
-                    </div>
-                `;
-                loadDemoArticles();
-            } else {
-                gridContainer.innerHTML = allArticles.map(art => `
-                    <article class="group bg-[color-obsidian]/50 backdrop-blur-sm rounded-2xl border border-[color-border]/10 p-5 hover:border-[color-electric-500]/20 transition-all hover:shadow-xl hover:shadow-[color-electric-400]/15 group-hover:-translate-y-1">
-                        <div class="flex items-start gap-4">
-                            <div class="w-10 h-10 rounded-xl bg-[color-electric-500]/10 flex items-center justify-center shrink-0">
-                                <svg class="w-5 h-5 text-[color-electric-400]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 1l4 6M15 1l4 6M9 5l12-6m9 6a2 2 0 012 2v4a2 2 0 01-2 2H15a2 2 0 01-2-2v-4"/></svg>
-                            </div>
-                            <div class="flex-1 min-w-0">
-                                <p class="text-[text-xs] text-[color-muted] uppercase tracking-wider mb-1">${art.source}</p>
-                                <h3 class="text-lg font-bold text-[color-electric-400] group-hover:text-[color-electric-300] transition-colors mb-1 leading-snug">
-                                    <a href="${art.link}" target="_blank" rel="noopener" class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color-electric-400] focus-visible:ring-offset-[color-obsidian] transition-colors">${art.title}</a>
-                                </h3>
-                                <p class="text-sm text-[color-muted] line-clamp-2 mb-2">${art.description}</p>
-                                <p class="text-[text-xs] text-[color-muted]">${art.date}</p>
-                            </div>
-                        </div>
-                    </article>
-                `).join('');
-            }
-        }
+    // LFO lent sur la fréquence du filtre : le vent monte et redescend.
+    var lfo = contexte.createOscillator();
+    lfo.frequency.value = 0.07;
+    var lfoGain = contexte.createGain();
+    lfoGain.gain.value = 220;
+    lfo.connect(lfoGain);
+    lfoGain.connect(filtre.frequency);
+    lfo.start();
 
-        function loadDemoArticles() {
-            allArticles = demoArticles;
-            renderArticles(demoArticles);
-        }
+    // Rafales : LFO très lent sur le volume.
+    var rafale = contexte.createOscillator();
+    rafale.frequency.value = 0.11;
+    var rafaleGain = contexte.createGain();
+    rafaleGain.gain.value = 0.05;
+    var volumeBase = contexte.createGain();
+    volumeBase.gain.value = 0.10; // volume doux
+    rafale.connect(rafaleGain);
+    rafaleGain.connect(volumeBase.gain);
+    rafale.start();
 
-        function renderArticles(articles) {
-            const grid = document.getElementById('news-grid');
-            grid.innerHTML = articles.map(art => `
-                <article class="group bg-[color-obsidian]/50 backdrop-blur-sm rounded-2xl border border-[color-border]/10 p-5 hover:border-[color-electric-500]/20 transition-all hover:shadow-xl hover:shadow-[color-electric-400]/15 group-hover:-translate-y-1">
-                    <div class="flex items-start gap-4">
-                        <div class="w-10 h-10 rounded-xl bg-[color-electric-500]/10 flex items-center justify-center shrink-0">
-                            <svg class="w-5 h-5 text-[color-electric-400]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 1l4 6M15 1l4 6M9 5l12-6m9 6a2 2 0 012 2v4a2 2 0 01-2 2H15a2 2 0 01-2-2v-4"/></svg>
-                        </div>
-                        <div class="flex-1 min-w-0">
-                            <p class="text-[text-xs] text-[color-muted] uppercase tracking-wider mb-1">${art.source}</p>
-                            <h3 class="text-lg font-bold text-[color-electric-400] group-hover:text-[color-electric-300] transition-colors mb-1 leading-snug">
-                                <a href="${art.link}" target="_blank" rel="noopener" class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color-electric-400] focus-visible:ring-offset-[color-obsidian] transition-colors">${art.title}</a>
-                            </h3>
-                            <p class="text-sm text-[color-muted] line-clamp-2 mb-2">${art.description}</p>
-                            <p class="text-[text-xs] text-[color-muted]">${art.date}</p>
-                        </div>
-                    </div>
-                </article>
-            `).join('');
-        }
+    gainPrincipal = contexte.createGain();
+    gainPrincipal.gain.value = 0;
+    source.connect(filtre);
+    filtre.connect(volumeBase);
+    volumeBase.connect(gainPrincipal);
+    gainPrincipal.connect(contexte.destination);
+    source.start();
+  }
 
-        function filterNews(category) {
-            document.querySelectorAll('#category-filters button').forEach(btn => {
-                if (btn.dataset.cat === category) {
-                    btn.className = `px-5 py-2.5 rounded-full text-[text-xs] font-semibold uppercase tracking-wider bg-[color-electric-500]/10 text-[color-electric-400] border border-[color-electric-500]/30 transition-all hover:bg-[color-electric-500]/15 hover:text-[color-electric-600]`;
-                } else {
-                    btn.className = `px-5 py-2.5 rounded-full text-[text-xs] font-semibold uppercase tracking-wider bg-[color-obsidian]/50 text-[color-electric-400] border border-[color-electric-400]/30 hover:bg-[color-electric-400]/15 hover:text-[color-electric-600]`;
-                }
-            });
-            if (category === 'all') renderArticles(allArticles);
-            else renderArticles(allArticles.filter(a => a.category === category));
-        }
+  function demarrerVent() {
+    if (enMarche || refuse) return;
+    try {
+      if (!contexte) creerVent();
+      if (contexte.state === "suspended") { contexte.resume(); }
+      gainPrincipal.gain.linearRampToValueAtTime(1, contexte.currentTime + 2.5);
+      enMarche = true;
+      bouton.classList.add("actif");
+      libelle.textContent = "Couper le son du vent";
+      afficherToast("Son du vent du désert activé");
+    } catch (e) { /* Audio indisponible sur ce navigateur : on reste silencieux. */ }
+  }
 
-        // Set data-cat attributes for filter buttons
-        document.querySelectorAll('#category-filters button').forEach((btn, i) => {
-            const cats = ['all','football','tennis','f1','basketball'];
-            btn.dataset.cat = cats[i];
-        });
+  function arreterVent() {
+    if (!enMarche) return;
+    gainPrincipal.gain.linearRampToValueAtTime(0, contexte.currentTime + 1.2);
+    enMarche = false;
+    bouton.classList.remove("actif");
+    libelle.textContent = "Activer le son du vent";
+    afficherToast("Son du vent coupé");
+  }
 
-        // Initial launch — demo mode immediate, then try RSS
-        loadDemoArticles();
-        fetchSportsNews();
-    </script>
+  bouton.addEventListener("click", function () {
+    if (enMarche) { refuse = true; arreterVent(); }
+    else { refuse = false; demarrerVent(); }
+  });
+
+  // Première interaction avec la page : on tente de lancer le vent,
+  // les navigateurs l'autorisent à ce moment-là.
+  function premiereInteraction() {
+    demarrerVent();
+    window.removeEventListener("pointerdown", premiereInteraction);
+    window.removeEventListener("keydown", premiereInteraction);
+  }
+  window.addEventListener("pointerdown", premiereInteraction);
+  window.addEventListener("keydown", premiereInteraction);
+})();
+</script>
 </body>
 </html>

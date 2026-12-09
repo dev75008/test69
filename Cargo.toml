@@ -1,0 +1,13 @@
+[package]
+name = "horizons"
+version = "1.0.0"
+edition = "2021"
+description = "Générateur Rust du site vitrine Horizons : une galerie de paysages spectaculaires (index.html statique pour GitHub Pages)"
+license = "MIT"
+
+[[bin]]
+name = "horizons"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 2
